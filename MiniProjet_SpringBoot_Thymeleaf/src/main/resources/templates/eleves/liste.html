@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des Élèves</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light container py-5">
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h2 text-dark fw-bold">Gestion des Élèves</h1>
+    <a th:href="@{/eleves/add}" class="btn btn-primary px-4 shadow-sm">
+        <i class="bi bi-plus-lg"></i> + Ajouter un Élève
+    </a>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-primary">
+                <tr>
+                    <th class="ps-4 py-3">ID</th>
+                    <th>Nom & Prénom</th>
+                    <th>Filière</th>
+                    <th class="text-center">Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="e : ${eleves}">
+                    <td class="ps-4 fw-bold" th:text="${e.id}"></td>
+                    <td th:text="${e.nom + ' ' + e.prenom}"></td>
+                    <td>
+                                <span class="badge bg-info text-dark bg-opacity-25 border border-info px-3"
+                                      th:text="${e.filiere != null ? e.filiere.nom : 'Aucune'}"></span>
+                    </td>
+                    <td class="text-center px-4">
+                        <div class="btn-group" role="group">
+                            <a th:href="@{/eleves/details/{id}(id=${e.id})}" class="btn btn-sm btn-outline-info">Détails</a>
+                            <a th:href="@{/eleves/edit/{id}(id=${e.id})}" class="btn btn-sm btn-outline-warning">Modifier</a>
+                            <a th:href="@{/eleves/delete/{id}(id=${e.id})}"
+                               class="btn btn-sm btn-outline-danger"
+                               onclick="return confirm('Supprimer cet élève ?')">Supprimer</a>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>
